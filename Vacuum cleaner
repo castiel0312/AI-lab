@@ -1,0 +1,19 @@
+
+def vacuum_cleaner(rooms, location):
+    while "Dirty" in rooms.values():
+        print("Vacuum at:", location)
+
+        if rooms[location] == "Dirty":
+            print("Cleaning room", location)
+            rooms[location] = "Clean"
+        else:
+            print("Room is already clean")
+
+        location = "B" if location == "A" else "A"
+
+    print("All rooms are clean!")
+    print(rooms)
+
+
+rooms = {"A": "Dirty", "B": "Dirty"}
+vacuum_cleaner(rooms, "A")
