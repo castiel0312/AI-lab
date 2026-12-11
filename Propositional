@@ -1,0 +1,77 @@
+
+from itertools import product
+
+# Logical operators
+def AND(p, q):
+    return p and q
+
+def OR(p, q):
+    return p or q
+
+def NOT(p):
+    return not p
+
+def IMPLIES(p, q):
+    return not p or q
+
+def IFF(p, q):
+    return p == q
+
+
+# Rules of inference
+def modus_ponens(p, p_implies_q):
+    return p and p_implies_q
+
+def modus_tollens(not_q, p_implies_q):
+    return not_q and p_implies_q
+
+def hypothetical_syllogism(pq, qr):
+    return pq and qr
+
+def disjunctive_syllogism(p_or_q, not_p):
+    return p_or_q and not_p
+
+def simplification(p_and_q):
+    return p_and_q
+
+def conjunction(p, q):
+    return p and q
+
+def addition(p, q):
+    return p or q
+
+
+# Check logical entailment using truth table
+def entails(premises, conclusion, variables):
+    for values in product([False, True], repeat=len(variables)):
+        assignment = dict(zip(variables, values))
+
+        if all(p(assignment) for p in premises):
+            if not conclusion(assignment):
+                return False
+
+    return True
+
+
+# Example Knowledge Base:
+# P -> Q
+# Q -> R
+# P
+# Conclusion: R
+
+premises = [
+    lambda x: IMPLIES(x['P'], x['Q']),
+    lambda x: IMPLIES(x['Q'], x['R']),
+    lambda x: x['P']
+]
+
+conclusion = lambda x: x['R']
+
+result = entails(premises, conclusion, ['P', 'Q', 'R'])
+
+print("Knowledge Base:")
+print("P -> Q")
+print("Q -> R")
+print("P")
+print("Conclusion: R")
+print("Entailed:", result)
